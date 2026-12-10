@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Pentix</title>
+  <style>
+    :root {
+      --bg: #181d23;
+      --surface: #202730;
+      --border: #333e4b;
+      --text: #e3e8ec;
+      --muted: #a6b1bc;
+      --accent: #68a1a8;
+      --gold: #d4a852;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f8fa;
+        --surface: #ffffff;
+        --border: #d0d7de;
+        --text: #181d23;
+        --muted: #4c5661;
+        --accent: #3a757d;
+        --gold: #8c6518;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 2rem 1rem 3rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem 1.75rem;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.75rem;
+      color: var(--gold);
+      letter-spacing: -0.01em;
+    }
+    .meta {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    h2 {
+      margin: 1.6rem 0 0.5rem;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+    p, li {
+      font-size: 0.98rem;
+      margin: 0.5rem 0;
+    }
+    ul {
+      padding-left: 1.25rem;
+      margin: 0.5rem 0 0.75rem;
+    }
+    a {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      background: rgba(127, 127, 127, 0.14);
+    }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Privacy Policy for Pentix</h1>
+      <p class="meta">
+        Package ID: <code>com.pentix.android</code> &middot; Developer: Andrei Ciorici &middot; Effective Date: December 10, 2026
+      </p>
+    </header>
+
+    <section>
+      <h2>1. Overview</h2>
+      <p>
+        <strong>Pentix</strong> is a free falling-block puzzle game developed by Andrei Ciorici.
+        The app requires no user accounts or sign-in, displays no advertisements, offers no in-app purchases,
+        and includes no third-party analytics, telemetry, or crash-tracking SDKs.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Information Stored Locally on Your Device</h2>
+      <p>Pentix stores gameplay state directly inside private app storage on your Android device:</p>
+      <ul>
+        <li>Your current game progress (<code>session.txt</code>), saved automatically when you pause or switch apps.</li>
+        <li>Your local top-16 high scores (<code>scores.tsv</code>) and gameplay preferences such as starting level, Next-piece preview setting, and chosen nickname (<code>settings.txt</code>).</li>
+        <li>A randomly generated installation identifier (<code>leaderboard.xml</code>) created on first launch.</li>
+      </ul>
+      <p>
+        If you have Android Auto Backup or device-to-device transfer enabled in your Android system settings,
+        only your preferences, local scores, and random installation identifier are eligible for system backup
+        so your local records and leaderboard ownership carry over. Active in-progress sessions and temporary
+        caches are excluded from backup.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Information Sent to the Global Leaderboard</h2>
+      <p>
+        When you complete a scored run (score greater than <code>0</code>) after choosing a 1–8 character
+        nickname, Pentix sends the following data to our leaderboard service:
+      </p>
+      <ul>
+        <li><strong>Chosen nickname</strong> (1–8 characters) — displayed publicly alongside your score on the global leaderboard.</li>
+        <li><strong>Game score, lines cleared, level, and submission timestamp.</strong></li>
+        <li><strong>Randomly generated run ID</strong> — prevents duplicate uploads if your connection drops and retries.</li>
+        <li><strong>Randomly generated installation ID</strong> — used solely to mark your own entries with <code>(You)</code> and enforce spam/rate limits. It is never displayed publicly or tied to your identity.</li>
+      </ul>
+      <p>
+        All communication with the global leaderboard uses HTTPS encryption in transit
+        (<code>usesCleartextTraffic="false"</code>). Opening the Global High Scores screen also performs an HTTPS
+        request containing your installation ID (and, after a finished game, your latest run ID) so the server
+        can return the top rankings and your nearby rank.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. What We Do Not Collect &amp; Third-Party Infrastructure</h2>
+      <p>
+        Pentix does <strong>not</strong> collect your real name, email address, phone number, contacts,
+        photos, files, precise or approximate location, or Advertising ID. We never sell, rent, or share
+        any data with advertisers, marketers, or data brokers.
+      </p>
+      <p>
+        The global leaderboard API and database are hosted solely on infrastructure provided by
+        <strong>Cloudflare, Inc.</strong> (Cloudflare Workers and Cloudflare D1), which processes
+        requests strictly to store and serve leaderboard scores.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Data Retention &amp; Deletion</h2>
+      <p>
+        The global leaderboard automatically retains only the top 10,000 scores; lower-ranking entries are
+        deleted automatically as higher scores are recorded. Local data stored on your device can be cleared
+        at any time via Android app settings or by uninstalling Pentix.
+      </p>
+      <p>
+        To request deletion of your global leaderboard entries at any time, please email
+        <a href="mailto:pentix.game@gmail.com">pentix.game@gmail.com</a> and mention the nickname displayed
+        on the leaderboard (and approximate scores or dates, if applicable).
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Children&rsquo;s Privacy</h2>
+      <p>
+        Pentix does not knowingly collect personal information from children or any other users. Please do
+        not enter your real name, email address, or other personal details as your public leaderboard nickname.
+        If you believe personal information was inadvertently submitted in a nickname, contact
+        <a href="mailto:pentix.game@gmail.com">pentix.game@gmail.com</a> for prompt removal.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Changes &amp; Contact</h2>
+      <p>
+        If this Privacy Policy changes, the updated version will be published at
+        <a href="https://paradox-51.github.io/pentix-privacy/">https://paradox-51.github.io/pentix-privacy/</a>
+        with a revised effective date.
+      </p>
+      <p>
+        For privacy questions or data deletion requests, contact:
+        <a href="mailto:pentix.game@gmail.com">pentix.game@gmail.com</a>.
+      </p>
+    </section>
+
+    <footer>
+      Pentix (<code>com.pentix.android</code>) &middot; Published at https://paradox-51.github.io/pentix-privacy/
+    </footer>
+  </main>
+</body>
+</html>
